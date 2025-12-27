@@ -1,0 +1,12 @@
+services:
+  nginx:
+    image: nginx:alpine
+    build:
+      dockerfile: ./Dockerfile
+    container_name: test-project
+    volumes: 
+      - ./html/:/var/www/public/
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    ports: 
+      - "8080:80"
+
